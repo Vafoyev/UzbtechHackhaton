@@ -1,68 +1,83 @@
 import { motion } from 'framer-motion'
 import { Handshake } from 'lucide-react'
+import { useLang } from '../i18n'
 
 export default function Partners() {
+    const { t } = useLang()
+
     const partners = [
-        { name: "AIFU", src: "/assets/aifu-logo.svg" },
-        { name: "Alibaba", src: "/assets/alibaba-logo.svg" },
-        { name: "TopCEO", src: "/assets/topceo-logo.svg" },
-        { name: "IT Park", src: "/assets/itpark-logo.svg" },
-        { name: "Oliy Ta'lim Vazirligi", src: "/assets/minedu-logo.svg" },
-        { name: "Mentalaba.uz", src: "/assets/mentalaba-logo.svg" },
-        { name: "Oxus University", src: "/assets/oxus-logo.svg" },
-        { name: "Karadeniz Teknik", src: "/assets/ktu-logo.svg" },
-        { name: "Harbin University", src: "/assets/harbin-logo.svg" },
-        { name: "Balıkesir Üniversitesi", src: "/assets/balikesir-logo.svg" },
+        { name: "AIFU", accent: "emerald" },
+        { name: "Alibaba Cloud", accent: "orange" },
+        { name: "TopCEO", accent: "blue" },
+        { name: "IT Park", accent: "emerald" },
+        { name: "Oliy Ta'lim Vazirligi", accent: "purple" },
+        { name: "Mentalaba.uz", accent: "cyan" },
+        { name: "Oxus University", accent: "blue" },
+        { name: "Karadeniz Teknik", accent: "red" },
+        { name: "Harbin University", accent: "amber" },
+        { name: "Balıkesir Üniversitesi", accent: "green" },
     ]
 
+    const accentColors = {
+        emerald: 'from-emerald-400/20 to-emerald-600/5 border-emerald-500/15 text-emerald-400',
+        orange: 'from-orange-400/20 to-orange-600/5 border-orange-500/15 text-orange-400',
+        blue: 'from-blue-400/20 to-blue-600/5 border-blue-500/15 text-blue-400',
+        purple: 'from-purple-400/20 to-purple-600/5 border-purple-500/15 text-purple-400',
+        cyan: 'from-cyan-400/20 to-cyan-600/5 border-cyan-500/15 text-cyan-400',
+        red: 'from-red-400/20 to-red-600/5 border-red-500/15 text-red-400',
+        amber: 'from-amber-400/20 to-amber-600/5 border-amber-500/15 text-amber-400',
+        green: 'from-green-400/20 to-green-600/5 border-green-500/15 text-green-400',
+    }
+
+    // Duplicate for infinite scroll
+    const allPartners = [...partners, ...partners]
+
     return (
-        <section className="py-32 bg-bg-void border-b border-white/5 relative overflow-hidden">
-            <div className="container-padded relative z-10">
+        <section className="py-20 bg-bg-void border-y border-white/4 relative overflow-hidden">
 
-                <div className="text-center mb-20">
-                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white/5 border border-white/10 mb-6">
-                        <Handshake className="w-7 h-7 text-gray-400" />
+            {/* Background glow */}
+            <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[200px] bg-emerald-500/4 rounded-full blur-[120px]" />
+            </div>
+
+            <div className="container-padded relative z-10 mb-10">
+                <motion.div
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center"
+                >
+                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white/4 border border-white/6 mb-5">
+                        <Handshake className="w-6 h-6 text-gray-500" />
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-heading)] text-white mb-4 tracking-tight">
+                    <p className="text-sm font-semibold text-gray-500 uppercase tracking-[0.2em]">
                         Tashkilotchilar va Hamkorlar
-                    </h2>
-                    <p className="text-gray-400 text-lg">Bizning loyihamizni qo'llab-quvvatlayotgan hamkorlar.</p>
+                    </p>
+                </motion.div>
+            </div>
+
+            {/* Marquee */}
+            <div className="relative">
+                {/* Left fade */}
+                <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-bg-void to-transparent z-10 pointer-events-none" />
+                {/* Right fade */}
+                <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-bg-void to-transparent z-10 pointer-events-none" />
+
+                <div className="overflow-hidden">
+                    <div className="marquee-track">
+                        {allPartners.map((p, i) => {
+                            const colors = accentColors[p.accent] || accentColors.emerald
+                            return (
+                                <div
+                                    key={`${p.name}-${i}`}
+                                    className={`flex-shrink-0 mx-3 px-8 py-5 rounded-2xl bg-gradient-to-br ${colors} border backdrop-blur-sm cursor-default transition-all duration-300 hover:scale-105`}
+                                >
+                                    <span className="text-base font-bold whitespace-nowrap tracking-tight">{p.name}</span>
+                                </div>
+                            )
+                        })}
+                    </div>
                 </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-12 gap-y-16 items-center justify-items-center opacity-80">
-                    {partners.map((p, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.05 }}
-                            whileHover={{ scale: 1.1 }}
-                            className="w-full h-24 flex items-center justify-center group grayscale hover:grayscale-0 transition-all duration-300 relative"
-                        >
-                            {/* Fallback text if image missing, styled to look decent */}
-                            <div className="hidden group-hover:block absolute -bottom-8 text-sm text-emerald-400 font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                                {p.name}
-                            </div>
-
-                            <img
-                                src={p.src}
-                                alt={p.name}
-                                className="max-h-14 w-auto max-w-[160px] object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover:drop-shadow-[0_0_15px_rgba(16,185,129,0.4)]"
-                                onError={(e) => {
-                                    e.target.onerror = null;
-                                    e.target.style.display = 'none';
-                                    // Fallback Text Logic
-                                    const span = document.createElement('span');
-                                    span.className = 'text-xl font-bold text-gray-500 group-hover:text-emerald-400 transition-colors text-center';
-                                    span.innerText = p.name;
-                                    e.target.parentNode.appendChild(span);
-                                }}
-                            />
-                        </motion.div>
-                    ))}
-                </div>
-
             </div>
         </section>
     )

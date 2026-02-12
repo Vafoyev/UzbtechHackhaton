@@ -1,73 +1,102 @@
 import { motion } from 'framer-motion'
-import { ScanEye, ShieldCheck, Brain, Zap, Activity, Smartphone } from 'lucide-react'
+import { Monitor, Clock, UserX } from 'lucide-react'
+import { useLang } from '../i18n'
 
-export default function Features() {
-    const features = [
+export default function Problem() {
+    const { t } = useLang()
+
+    const problems = [
         {
-            title: "AI Diagnosis",
-            desc: "Instant breakdown of eye conditions with 99.8% clinical accuracy.",
-            icon: Brain,
-            color: "emerald"
+            icon: Monitor,
+            title: t('problem_1_title'),
+            desc: t('problem_1_desc'),
+            stat: t('problem_1_stat'),
+            color: 'emerald',
+            gradient: 'from-emerald-500/10 to-emerald-900/5',
+            iconBg: 'bg-emerald-500/10 border-emerald-500/20',
+            iconColor: 'text-emerald-400',
+            statColor: 'text-emerald-400',
         },
         {
-            title: "Real-time Scan",
-            desc: "Live camera analysis detects issues in under 2 seconds.",
-            icon: ScanEye,
-            color: "blue"
+            icon: Clock,
+            title: t('problem_2_title'),
+            desc: t('problem_2_desc'),
+            stat: t('problem_2_stat'),
+            color: 'amber',
+            gradient: 'from-amber-500/10 to-amber-900/5',
+            iconBg: 'bg-amber-500/10 border-amber-500/20',
+            iconColor: 'text-amber-400',
+            statColor: 'text-amber-400',
         },
         {
-            title: "Secure Health Data",
-            desc: "End-to-end encrypted medical reports stored locally on your device.",
-            icon: ShieldCheck,
-            color: "purple"
-        }
+            icon: UserX,
+            title: t('problem_3_title'),
+            desc: t('problem_3_desc'),
+            stat: t('problem_3_stat'),
+            color: 'red',
+            gradient: 'from-red-500/10 to-red-900/5',
+            iconBg: 'bg-red-500/10 border-red-500/20',
+            iconColor: 'text-red-400',
+            statColor: 'text-red-400',
+        },
     ]
 
-    // Colors for dynamic styling
-    const colors = {
-        emerald: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10 shadow-emerald-500/20",
-        blue: "text-blue-400 border-blue-500/30 bg-blue-500/10 shadow-blue-500/20",
-        purple: "text-purple-400 border-purple-500/30 bg-purple-500/10 shadow-purple-500/20",
-    }
-
     return (
-        <section id="features" className="py-24 bg-bg-deep relative">
-            <div className="container mx-auto px-6 relative z-10">
+        <section id="problem" className="py-28 bg-bg-deep relative overflow-hidden">
+            {/* Background */}
+            <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-500/4 rounded-full blur-[160px]" />
+                <div className="absolute inset-0 bg-dots-pattern" />
+            </div>
 
-                <div className="mb-16 text-center max-w-3xl mx-auto space-y-4">
-                    <h2 className="text-4xl md:text-5xl font-bold font-[family-name:var(--font-heading)] text-white">
-                        Why <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-blue-500">Eye Gem?</span>
+            <div className="container-padded relative z-10">
+                {/* Section Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-16 max-w-2xl mx-auto"
+                >
+                    <p className="text-sm font-bold text-red-400/80 uppercase tracking-[0.2em] mb-4">⚠️ {t('problem_title')}</p>
+                    <h2 className="section-title text-white mb-4">
+                        {t('problem_title')}{' '}
+                        <span className="text-gradient-warm">{t('problem_title_accent')}</span>
                     </h2>
-                    <p className="text-gray-400 text-lg">
-                        Advanced medical AI technology, simplified for everyone.
-                    </p>
-                </div>
+                    <p className="text-gray-400 text-lg leading-relaxed">{t('problem_subtitle')}</p>
+                </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {features.map((f, i) => (
+                {/* Problem Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {problems.map((p, i) => (
                         <motion.div
                             key={i}
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-50px" }}
-                            transition={{ delay: i * 0.15 }}
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            className={`bg-slate-800/50 backdrop-blur-lg p-8 rounded-2xl border border-white/5 hover:border-${f.color}-500/50 transition-all duration-300 group shadow-lg hover:shadow-2xl`}
+                            viewport={{ once: true, margin: "-40px" }}
+                            transition={{ delay: i * 0.12, duration: 0.6 }}
+                            className={`relative p-7 rounded-2xl bg-gradient-to-br ${p.gradient} border border-white/5 backdrop-blur-sm group hover:border-white/10 transition-all duration-500`}
                         >
-                            <div className={`w-16 h-16 rounded-xl flex items-center justify-center mb-6 backdrop-blur-md border ${colors[f.color].replace('text-', 'border-').split(' ')[1]} ${colors[f.color].split(' ')[2]} transition-transform group-hover:scale-110 duration-500`}>
-                                <f.icon className={`w-8 h-8 ${colors[f.color].split(' ')[0]}`} />
+                            {/* Icon */}
+                            <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 border ${p.iconBg} transition-transform duration-500 group-hover:scale-110`}>
+                                <p.icon className={`w-7 h-7 ${p.iconColor}`} />
                             </div>
 
-                            <h3 className="text-2xl font-bold font-[family-name:var(--font-heading)] text-white mb-3 group-hover:text-emerald-400 transition-colors">
-                                {f.title}
+                            {/* Content */}
+                            <h3 className="text-xl font-bold text-white mb-2 group-hover:text-white/90 transition-colors">
+                                {p.title}
                             </h3>
-                            <p className="text-gray-300 leading-relaxed">
-                                {f.desc}
+                            <p className="text-gray-400 text-sm leading-relaxed mb-5">
+                                {p.desc}
                             </p>
+
+                            {/* Stat Badge */}
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/40 border border-white/5">
+                                <div className={`w-2 h-2 rounded-full ${p.statColor.replace('text-', 'bg-')} animate-pulse`} />
+                                <span className={`text-sm font-bold ${p.statColor}`}>{p.stat}</span>
+                            </div>
                         </motion.div>
                     ))}
                 </div>
-
             </div>
         </section>
     )
